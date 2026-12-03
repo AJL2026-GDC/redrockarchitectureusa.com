@@ -57,7 +57,8 @@ nav.links a:hover{border-color:var(--red)}
 @media (max-width:1020px){nav.links{display:none}header.top .wrap{justify-content:space-between}}
 
 /* hero */
-.hero{position:relative;overflow:hidden}
+.hero{position:relative}
+.hero-top{position:relative;overflow:hidden}
 .hero-main{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(32px,5vw,72px) clamp(40px,6vw,84px)}
 .hero .tag{font-size:15px;color:var(--muted);margin-bottom:22px}
 .hero .tag b{color:var(--red);font-weight:600}
@@ -65,15 +66,18 @@ nav.links a:hover{border-color:var(--red)}
 .hero .lede{margin-top:26px;font-size:19px;max-width:46ch;color:#3a3a3e}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
 .stage{position:relative;aspect-ratio:7/6}
-.stage figure{margin:0;position:absolute;overflow:hidden;background:var(--mist)}
+.stage::before{content:"";position:absolute;left:40%;right:-100vw;top:-400px;bottom:-400px;background:var(--red)}
+.stage figure{margin:0;position:absolute;overflow:hidden;background:var(--mist);box-shadow:0 0 0 8px #fff}
 .stage figure img{width:100%;height:100%;object-fit:cover}
 .stage figcaption{position:absolute;left:0;bottom:0;background:#fff;font-size:12.5px;padding:6px 12px 5px;color:var(--ink)}
-.stage .f1{right:0;top:0;width:45%;height:100%}
+.stage .f1{right:4%;top:0;width:43%;height:100%}
 .stage .f3{left:7%;top:5%;width:46%;height:38%}
 .stage .f2{left:0;top:46%;width:53%;height:54%}
 .stage figure{z-index:1}
-@media (prefers-reduced-motion:reduce){@media (max-width:900px){.hero-main{grid-template-columns:1fr}.stage{aspect-ratio:1/1}
-.facts{border-top:1px solid var(--ink)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (max-width:900px){.hero-main{grid-template-columns:1fr}.stage{aspect-ratio:1/1}.stage::before{left:30%;top:14%;bottom:-14%}}
+.facts{position:relative;z-index:2;background:#fff}
+.facts dl{border-top:1px solid var(--ink)}
 .facts dl{margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .facts div{padding:22px 24px 26px 0;border-right:1px solid var(--line)}
 .facts div+div{padding-left:24px}
@@ -269,7 +273,7 @@ footer p{margin-top:22px;font-size:13.5px;color:var(--muted);max-width:110ch;lin
 
 <main id="top">
   <section class="hero">
-    <div class="wrap hero-main">
+    <div class="hero-top"><div class="wrap hero-main">
       <div>
         <p class="tag"><b>Red Rock Architecture</b>, a division of Red Rock Holdings</p>
         <h1>Design for homes, hotels and whole districts.</h1>
@@ -284,6 +288,7 @@ footer p{margin-top:22px;font-size:13.5px;color:var(--muted);max-width:110ch;lin
         <figure class="f3"><img src="img/i30-street.jpg" alt="Rendering of a landscaped retail street with fountains and terraces" width="1400" height="788"><figcaption>I-30 Gateway</figcaption></figure>
         <figure class="f2"><img src="img/dhv-villa.jpg" alt="Rendering of a modern hillside villa in timber, glass and concrete" width="790" height="676"><figcaption>Dallas Hill Villas</figcaption></figure>
       </div>
+    </div>
     </div>
     <div class="wrap facts">
       <dl>
